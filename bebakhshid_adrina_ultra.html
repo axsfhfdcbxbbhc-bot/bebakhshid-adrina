@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای آدرینا</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,255,255,.35) 0 3%,transparent 18%),
+    radial-gradient(circle at 85% 15%,rgba(174,225,255,.35),transparent 24%),
+    radial-gradient(circle at 50% 100%,rgba(145,184,255,.35),transparent 32%),
+    linear-gradient(135deg,#5e9ed8 0%,#7aa8e8 38%,#9d9be5 72%,#b9a9e9 100%);
+  position:relative;
+}
+body:before,body:after{
+  content:"";position:absolute;border-radius:50%;filter:blur(35px);opacity:.5;
+  animation:drift 9s ease-in-out infinite alternate;
+}
+body:before{width:260px;height:260px;background:#d9f5ff;left:-70px;top:-60px}
+body:after{width:300px;height:300px;background:#d7c8ff;right:-90px;bottom:-80px;animation-delay:-3s}
+
+.bg-heart,.sparkle,.bubble{position:absolute;pointer-events:none}
+.bg-heart{font-size:22px;opacity:.38;animation:rise 8s linear infinite}
+.sparkle{color:white;opacity:.7;animation:twinkle 2.5s ease-in-out infinite}
+.bubble{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.09);border-radius:50%;animation:float 7s ease-in-out infinite}
+
+.card{
+  position:relative;z-index:5;width:min(91%,590px);min-height:420px;
+  padding:48px 30px;border:1px solid rgba(255,255,255,.5);
+  border-radius:38px;text-align:center;
+  background:rgba(255,255,255,.17);
+  box-shadow:0 25px 80px rgba(30,55,110,.32),inset 0 1px 0 rgba(255,255,255,.45);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;
+}
+.inner{width:100%}
+.tiny{color:rgba(255,255,255,.85);font-size:14px;margin-bottom:17px;letter-spacing:.3px}
+button{
+  border:1px solid rgba(255,255,255,.8);
+  padding:19px 58px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(225,244,255,.9));
+  color:#3e6587;font:27px Tahoma,Arial,sans-serif;
+  cursor:pointer;box-shadow:0 12px 35px rgba(34,75,125,.28);
+  transition:.25s;position:relative;overflow:hidden;
+}
+button:before{
+  content:"";position:absolute;top:0;left:-80px;width:55px;height:100%;
+  background:rgba(255,255,255,.65);transform:skewX(-20deg);transition:.55s;
+}
+button:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 18px 42px rgba(34,75,125,.35)}
+button:hover:before{left:110%}
+.hint{margin-top:20px;color:rgba(255,255,255,.9);font-size:15px;animation:pulse 2s infinite}
+
+.message{display:none;opacity:0;transform:scale(.92) translateY(20px);color:#315a77;line-height:2.15;font-size:20px}
+.message.show{display:block;animation:open .9s cubic-bezier(.2,.8,.2,1) forwards}
+.name{
+  font-size:29px;font-weight:bold;color:#285878;margin-bottom:18px;
+  text-shadow:0 2px 8px rgba(255,255,255,.5)
+}
+.message-box{
+  padding:28px 22px;border-radius:28px;
+  background:rgba(255,255,255,.76);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 15px 45px rgba(38,80,120,.18),inset 0 1px 0 white;
+}
+.line{margin:7px 0}
+.final{margin-top:17px;color:#315f7d;font-weight:bold}
+.sticker{position:fixed;z-index:3;pointer-events:none;animation:floatUp linear forwards}
+@keyframes open{to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes pulse{50%{opacity:.55}}
+@keyframes twinkle{0%,100%{transform:scale(.65);opacity:.25}50%{transform:scale(1.25);opacity:.9}}
+@keyframes rise{0%{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:.38}100%{transform:translateY(-15vh) rotate(25deg);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-25px) translateX(12px)}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(35px,25px)}}
+@keyframes floatUp{
+  0%{transform:translateY(20px) rotate(0) scale(.6);opacity:0}
+  12%{opacity:.95}100%{transform:translateY(-110vh) rotate(35deg) scale(1.2);opacity:0}
+}
+@media(max-width:480px){
+  .card{min-height:390px;padding:35px 20px}
+  .name{font-size:25px}.message{font-size:18px}.message-box{padding:23px 16px}
+  button{font-size:24px;padding:17px 48px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-heart" style="left:8%;animation-delay:0s">♡</div>
+<div class="bg-heart" style="left:22%;animation-delay:2s">♥</div>
+<div class="bg-heart" style="left:74%;animation-delay:1s">♡</div>
+<div class="bg-heart" style="left:91%;animation-delay:3s">♥</div>
+
+<div class="sparkle" style="left:12%;top:18%;font-size:25px">✦</div>
+<div class="sparkle" style="left:82%;top:25%;font-size:18px;animation-delay:.7s">✧</div>
+<div class="sparkle" style="left:19%;top:78%;font-size:17px;animation-delay:1.3s">✦</div>
+<div class="sparkle" style="left:87%;top:76%;font-size:27px;animation-delay:1.8s">✧</div>
+
+<div class="bubble" style="width:65px;height:65px;left:5%;top:55%"></div>
+<div class="bubble" style="width:35px;height:35px;right:8%;top:45%;animation-delay:1.5s"></div>
+<div class="bubble" style="width:90px;height:90px;right:15%;top:5%;animation-delay:2s"></div>
+
+<main class="card">
+  <div class="inner" id="start">
+    <div class="tiny">یه پیام کوچولو برای تو</div>
+    <button id="sorryBtn">ببخشید</button>
+    <div class="hint">روی «ببخشید» بزن تا پیام اصلی رو ببینی</div>
+  </div>
+
+  <div class="message" id="message">
+    <div class="message-box">
+      <div class="name">ببخشید آدرینای قشنگم</div>
+      <div class="line">نمیخواستم ناراحتت کنم.</div>
+      <div class="line">میدونی که دوست ندارم ناراحت باشی.</div>
+      <div class="line">چشم، از این به بعد اول برای تو میفرستم، خوبه؟ 🤍</div>
+      <div class="final">ناراحت نباشیا قشنگ من!</div>
+    </div>
+  </div>
+</main>
+
+<script>
+const btn=document.getElementById("sorryBtn");
+const start=document.getElementById("start");
+const msg=document.getElementById("message");
+
+btn.addEventListener("click",()=>{
+  start.style.display="none";
+  msg.classList.add("show");
+
+  const stickers=["💙","🩵","♡","✦","✧","🔹","🔷"];
+  for(let i=0;i<45;i++){
+    setTimeout(()=>{
+      const s=document.createElement("div");
+      s.className="sticker";
+      s.textContent=stickers[Math.floor(Math.random()*stickers.length)];
+      s.style.left=Math.random()*100+"vw";
+      s.style.bottom="-35px";
+      s.style.animationDuration=(4+Math.random()*5)+"s";
+      s.style.fontSize=(15+Math.random()*20)+"px";
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),10000);
+    },i*85);
+  }
+});
+</script>
+</body>
+</html>
